@@ -73,8 +73,8 @@ function Editor({ k }) {
   useEffect(() => { setForm(null); setMsg(''); load(); }, [load]);
   const save = async (e) => {
     e.preventDefault(); const payload = fromForm(form, cfg.f);
-    if (form._id != null) payload.id = form._id;
-    const { error } = await supabase.from(k).upsert(payload);
+        const q = supabase.from(k);
+    const { error } = form._id != null && k !== 'projects' ? await q.update(payload).eq('id', form._id) : await q.upsert(payload);
     if (error) return setMsg(error.message);
     setForm(null); setMsg('Enregistré. Le site se met à jour sous une minute.'); load();
   };
