@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, X, Send } from 'lucide-react';
+import { X, Send } from 'lucide-react';
 import { useT } from '../lib/i18n';
 const SUG = ['Qui est Alhousseynou ?', 'Quels sont ses projets ?', 'Quelles sont ses compétences ?', 'Comment le contacter ?'];
 export default function Chatbot() {
@@ -43,8 +43,11 @@ export default function Chatbot() {
             <button aria-label="Envoyer" disabled={busy} className="btn btn-p !px-3 disabled:opacity-60"><Send size={16} /></button>
           </form>
         </div>)}
-      <button aria-label="Chatbot" onClick={() => setOpen(!open)} className="fixed bottom-5 right-4 z-40 w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center shadow-[0_0_25px_rgba(99,102,241,.6)] hover:scale-110 transition">
-        {open ? <X size={22} /> : <MessageCircle size={22} />}</button>
+      <button aria-label="Chatbot" onClick={() => setOpen(!open)} style={{ background: 'linear-gradient(135deg,#6366f1,#818cf8)' }}
+        className="fixed bottom-5 right-4 z-40 w-[60px] h-[60px] rounded-full text-white flex items-center justify-center shadow-[0_8px_30px_rgba(99,102,241,.5)] hover:scale-110 transition">
+        {open ? <X size={22} /> : <span className="text-[26px] leading-none">🤖</span>}
+        {!open && <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-accent border-2 border-bg animate-pulse" />}
+      </button>
     </>
   );
 }
