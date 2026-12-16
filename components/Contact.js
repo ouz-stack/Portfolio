@@ -25,14 +25,13 @@ export default function Contact() {
       <Reveal><Title k="Me contacter" /></Reveal>
       <div className="grid md:grid-cols-2 gap-10">
         <Reveal x={-40}><div className="space-y-3 text-sm">
-          <p className="flex gap-3 items-center"><Mail size={16} className="text-brand" /> {profile.email}</p>
-          <p className="flex gap-3 items-center"><Phone size={16} className="text-brand" /> {profile.phone}</p>
+          <p className="flex gap-3 items-center"><Mail size={16} className="text-brand" /> <a href={`mailto:${profile.email}`} className="hover:text-brand underline-offset-4 hover:underline transition">{profile.email}</a></p>
+          <p className="flex gap-3 items-center"><Phone size={16} className="text-brand" /> <a href="tel:+221778454068" className="hover:text-brand underline-offset-4 hover:underline transition">{profile.phone}</a></p>
           <p className="flex gap-3 items-center"><MapPin size={16} className="text-brand" /> {profile.place}</p>
           <div className="flex flex-wrap gap-3 pt-3">
             <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-o">LinkedIn</a>
             <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-o">GitHub</a>
-            <a href={profile.wa1} target="_blank" rel="noreferrer" className="btn btn-o">WhatsApp 1</a>
-            <a href={profile.wa2} target="_blank" rel="noreferrer" className="btn btn-o">WhatsApp 2</a>
+            <a href={profile.wa} target="_blank" rel="noreferrer" className="btn btn-o">WhatsApp </a>
           </div></div></Reveal>
         <Reveal x={40}><form onSubmit={send} className="space-y-3">
           <input required maxLength={100} placeholder={t('Nom complet')} className={inp} value={f.name} onChange={set('name')} />
