@@ -5,3 +5,4 @@ create table gallery (
 alter table gallery enable row level security;
 create policy "lecture publique" on gallery for select using (true);
 create policy "ecriture admin" on gallery for all to authenticated using (is_admin()) with check (is_admin());
+np

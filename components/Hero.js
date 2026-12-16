@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { profile as P0 } from '../lib/data';
 import { en } from '../lib/en';
 import { useT } from '../lib/i18n';
 export default function Hero() {
+  const reduce = useReducedMotion();
   const { lang, t: tr } = useT(); const profile = lang === 'en' ? { ...P0, ...en.profile } : P0;
   const [i, setI] = useState(0), [t, setT] = useState(''), [del, setDel] = useState(false);
   useEffect(() => {
@@ -31,10 +32,10 @@ export default function Hero() {
             <a href="#contact" className="btn btn-o">{tr('Me contacter')}</a>
           </div>
         </motion.div>
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="justify-self-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/moi.jpg" alt={profile.name} className="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover object-top border-4 border-brand shadow-[0_0_60px_rgba(99,102,241,.4)]" />
-        </motion.div>
+                  <motion.div animate={reduce ? {} : { x: [0, 16, 0, -16, 0], y: [-16, 0, 16, 0, -16] }} transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/moi.jpg" alt={profile.name} className="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover object-top border-4 border-brand shadow-[0_0_60px_rgba(99,102,241,.4)]" />
+          </motion.div>
       </div>
     </section>
   );
