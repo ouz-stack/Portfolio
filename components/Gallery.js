@@ -23,7 +23,7 @@ export default function Gallery({ items }) {
   const arrow = 'absolute top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/50 text-white hover:bg-brand transition';
   return (
     <section id="dakar2026" className="sec">
-      <Reveal><Title k="Dakar 2026" /><p className="text-muted max-w-2xl -mt-6 mb-8">{lang === 'en' ? en.dakar.intro : dakar.intro}</p></Reveal>
+      <Reveal><Title k="Dakar 2026" flame /><p className="text-muted max-w-2xl -mt-6 mb-8">{lang === 'en' ? en.dakar.intro : dakar.intro}</p></Reveal>
       {!n && !items.length ? <p className="text-muted">{t('Les photos arrivent bientôt.')}</p> : (
         <>
           {cats.length > 2 && <div className="flex flex-wrap gap-2 mb-5">{cats.map((c) => (

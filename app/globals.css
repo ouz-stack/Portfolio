@@ -14,3 +14,8 @@ body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif
 .btn-o{border:1px solid var(--line)}.btn-o:hover{border-color:#6366f1;color:#6366f1}
 .tag{font-size:.7rem;padding:.2rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Couleurs « flamme » des JOJ : badge, bouton et titre Dakar 2026 */
+.flame-text{background:linear-gradient(90deg,#fbbf24,#f97316,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flame-badge{color:#fb923c;border-color:#f97316;background:rgba(249,115,22,.12)}
+.flame-btn{background:linear-gradient(90deg,#ea580c,#dc2626);color:#fff;border:0}
+.flame-btn:hover{box-shadow:0 0 25px rgba(249,115,22,.65)}
