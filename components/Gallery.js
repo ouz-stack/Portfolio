@@ -25,14 +25,14 @@ export default function Gallery({ items }) {
     <section id="dakar2026" className="sec">
       <Reveal><Title k="Dakar 2026" flame /><p className="text-muted max-w-2xl -mt-6 mb-8">{lang === 'en' ? en.dakar.intro : dakar.intro}</p></Reveal>
       {!n && !items.length ? <p className="text-muted">{t('Les photos arrivent bientôt.')}</p> : (
-        <>
+        <div className="max-w-5xl mx-auto">
           {cats.length > 2 && <div className="flex flex-wrap gap-2 mb-5">{cats.map((c) => (
             <button key={c} onClick={() => { setCat(c); setIdx(0); }} className="btn !py-1.5 text-xs border border-line" style={cat === c ? { background: '#6366f1', color: '#fff', borderColor: '#6366f1' } : {}}>{c === 'Toutes' ? t(c) : pick(items.find((i) => i.cat === c), 'cat')}</button>))}</div>}
-          <div className="relative rounded-2xl overflow-hidden border border-line aspect-video bg-card">
+          <div className="relative rounded-2xl overflow-hidden border border-line h-[70vh] min-h-[320px] bg-card">
             <AnimatePresence mode="wait">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <motion.img key={cur.src} src={cur.src} alt={cur.title || dakar.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}
-                onClick={() => setLb(true)} className="absolute inset-0 w-full h-full object-cover cursor-zoom-in" />
+                onClick={() => setLb(true)} className="absolute inset-0 w-full h-full object-contain cursor-zoom-in" />
             </AnimatePresence>
             {n > 1 && <><button aria-label="Précédente" onClick={() => go(-1)} className={`${arrow} left-3`}><ChevronLeft size={20} /></button>
               <button aria-label="Suivante" onClick={() => go(1)} className={`${arrow} right-3`}><ChevronRight size={20} /></button></>}
@@ -45,7 +45,7 @@ export default function Gallery({ items }) {
             <button key={it.src} onClick={() => setIdx(k)} aria-label={it.title || `Photo ${k + 1}`} className="shrink-0 rounded-lg overflow-hidden border-2 transition" style={{ borderColor: k === Math.min(idx, n - 1) ? '#6366f1' : 'transparent', opacity: k === Math.min(idx, n - 1) ? 1 : 0.6 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={it.src} alt="" loading="lazy" className="h-16 w-24 object-cover" /></button>))}</div>
-        </>)}
+        </div>)}
       <AnimatePresence>
         {lb && cur && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLb(false)} className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4">
